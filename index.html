@@ -3349,10 +3349,10 @@
       note: 'Today is left out until the day is finished.' },
     running: { title: 'Running by month', sub: 'Days run and rest days, with total miles',
       series: [['run', 'var(--lime)', 'Days run'], ['rest', '#3b3f6e', 'Rest days']],
-      note: 'Rest days count from your first recorded run.' },
+      note: 'Rest days count from the start of the month of your first recorded run.' },
     drinks: { title: 'Drinks by month', sub: 'Dry days and days you drank',
       series: [['dry', 'var(--lime)', 'Dry days'], ['drank', '#FF8A73', 'Days drank']],
-      note: 'Dry days count from the first day you logged a drink.' }
+      note: 'Dry days count from the start of the month of your first logged drink.' }
   };
 
   function collectMonthly(kind) {
@@ -3381,7 +3381,7 @@
       var dates = Object.keys(days).sort();
       if (dates.length) {
         var todayN = dayNum(today);
-        for (var n = dayNum(dates[0]); n <= todayN; n++) {
+        for (var n = dayNum(dates[0].slice(0, 8) + '01'); n <= todayN; n++) {
           var key = keyOfDay(n), did = !!days[key];
           if (key === today && !did) continue;   // today is not over yet
           add(key.slice(0, 7), kind === 'running' ? (did ? 'run' : 'rest') : (did ? 'drank' : 'dry'));
